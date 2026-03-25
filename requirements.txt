@@ -1,0 +1,9 @@
+nltk
+vaderSentiment
+scikit-learn
+pandas
+flask
+joblib
+numpy
+matplotlib
+seaborn

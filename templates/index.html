@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analysis Dashboard | NLP Project</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="blob"></div>
+    <div class="container">
+        <main class="glass-panel">
+            <h1>Sentiment Analysis</h1>
+            <p class="subtitle">Enter text to evaluate sentiment using Lexicon & Machine Learning models</p>
+            
+            <div class="input-section">
+                <textarea id="text-input" placeholder="How are you feeling today? Paste some text to analyze..."></textarea>
+                <button id="analyze-btn" class="analyze-btn">
+                    <span id="btn-text">Analyze Sentiment</span>
+                    <div id="spinner" style="display: none;" class="loader"></div>
+                </button>
+            </div>
+
+            <div id="results-grid" class="results-grid">
+                <!-- Lexicon Model Result -->
+                <article class="result-card">
+                    <h3>Lexicon (VADER)</h3>
+                    <div id="lexicon-label" class="sentiment-label neutral">Analyzing...</div>
+                    <p id="lexicon-score" class="score-text">Score will appear here</p>
+                    <div class="score-bar-container">
+                        <div id="lexicon-bar" class="score-bar"></div>
+                    </div>
+                </article>
+
+                <!-- ML Model Result -->
+                <article class="result-card">
+                    <h3>Machine Learning (LR)</h3>
+                    <div id="ml-label" class="sentiment-label neutral">Analyzing...</div>
+                    <p id="ml-score" class="score-text">Confidence level</p>
+                    <div class="score-bar-container">
+                        <div id="ml-bar" class="score-bar"></div>
+                    </div>
+                </article>
+            </div>
+        </main>
+        
+        <footer style="margin-top: 2rem; text-align: center; color: rgba(255,255,255,0.3); font-size: 0.8rem;">
+            &copy; 2026 NLP Project Record | Advanced Sentiment Analysis Toolkit
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <style>
+        .loader {
+            width: 20px;
+            height: 20px;
+            border: 3px solid #FFF;
+            border-bottom-color: transparent;
+            border-radius: 50%;
+            display: inline-block;
+            box-sizing: border-box;
+            animation: rotation 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</body>
+</html>
